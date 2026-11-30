@@ -12,8 +12,8 @@
         file_name as fileName,
         file_header_info as fileHeaderInfo,
         file_tail_info as fileTailInfo,
-        file_body as fileBody,
-        sql_sentence_count as sqlSentenceCount from recenciliation_file_config where job_name = #{jobName,jdbcType=VARCHAR}
+        file_body as fileBody
+        from recenciliation_file_config where job_name = #{jobName,jdbcType=VARCHAR}
     </select>
 
 </mapper>
