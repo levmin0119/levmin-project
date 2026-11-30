@@ -2,6 +2,7 @@ package com.levmin.remonciliatemodule;
 
 import com.alibaba.fastjson.JSON;
 import com.fasterxml.jackson.annotation.JsonUnwrapped;
+import com.levmin.remonciliatemodule.entity.DcepBatchTaskCfgVO;
 import com.levmin.remonciliatemodule.entity.RecenciliationFileConfig;
 import com.levmin.remonciliatemodule.mapper.RecenciliationFileConfigMapper;
 import com.zaxxer.hikari.HikariDataSource;
@@ -23,7 +24,7 @@ class RemonciliateModuleApplicationTests {
 
     @Test
     public void test01(){
-        RecenciliationFileConfig nudrufrpibssucctxn = recenciliationFileConfigMapper.getJobTask("NUDRUFRPIBSSUCCTXN");
+        DcepBatchTaskCfgVO nudrufrpibssucctxn = recenciliationFileConfigMapper.getJobTask("NUDRUFRPIBSSUCCTXN");
         System.out.println(JSON.toJSON(nudrufrpibssucctxn));
     }
 

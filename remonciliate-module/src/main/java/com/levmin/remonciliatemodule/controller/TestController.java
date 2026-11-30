@@ -1,6 +1,7 @@
 package com.levmin.remonciliatemodule.controller;
 
 import com.alibaba.fastjson.JSON;
+import com.levmin.remonciliatemodule.entity.DcepBatchTaskCfgVO;
 import com.levmin.remonciliatemodule.entity.RecenciliationFileConfig;
 import com.levmin.remonciliatemodule.mapper.RecenciliationFileConfigMapper;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -17,7 +18,7 @@ public class TestController {
 
     @GetMapping("/selectTask")
     public void test(){
-        RecenciliationFileConfig nudrufrpibssucctxn = recenciliationFileConfigMapper.getJobTask("NUDRUFRPIBSSUCCTXN");
+        DcepBatchTaskCfgVO nudrufrpibssucctxn = recenciliationFileConfigMapper.getJobTask("NUDRUFRPIBSSUCCTXN");
         System.out.println(JSON.toJSON(nudrufrpibssucctxn));
     }
 }

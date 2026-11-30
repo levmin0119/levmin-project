@@ -3,17 +3,30 @@
         PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.levmin.remonciliatemodule.mapper.RecenciliationFileConfigMapper">
-    <select id="getJobTask" parameterType="string" resultType="com.levmin.remonciliatemodule.entity.RecenciliationFileConfig">
+    <select id="getJobTask" parameterType="string" resultType="com.levmin.remonciliatemodule.entity.DcepBatchTaskCfgVO">
         select
-        job_name as jobName,
-        job_desc as jobDesc,
-        sql_sentence as sqlSentence,
-        file_path as filePath,
-        file_name as fileName,
-        file_header_info as fileHeaderInfo,
-        file_tail_info as fileTailInfo,
-        file_body as fileBody
-        from recenciliation_file_config where job_name = #{jobName,jdbcType=VARCHAR}
+        TASK_NAME as TASKNAME,
+        BATCH_TASK_NAME as BATCHTASKNAME,
+        MTG_SQL_CNTT as MTGSQLCNTT,
+        SQL_SENTENCE_CONTENT as SQLSENTENCECONTENT,
+        CHECK_ACC_FILE_NAME as CHECKACCFILENAME,
+        FILE_PATH as FILEPATH,
+        FILE_HEADER_INFO as FILEHEADERINFO,
+        FILE_TAIL_INFO as FILETAILINFO,
+        FILE_CONTENT as FILECONTENT,
+        RISE_TQ_FLAG_CD as RISETQFLAGCD,
+        SRCTB_DB_NAME as SRCTBDBNAME,
+        SPLIT_FILE_NUM as SPLITFILENUM
+        from dcep_batch_task_cfg_pkey where TASK_NAME = #{jobName,jdbcType=VARCHAR}
+    </select>
+
+    <select id="selectByDynamicSqlCount" parameterType="string" resultType="com.levmin.remonciliatemodule.entity.TreadCountVO">
+        ${sql}
+    </select>
+
+
+    <select id="selectByDynamicSql" parameterType="string" resultType="java.util.Map">
+        ${sql}
     </select>
 
 </mapper>
