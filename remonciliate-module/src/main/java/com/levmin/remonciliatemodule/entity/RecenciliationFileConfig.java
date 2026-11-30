@@ -14,4 +14,5 @@ public class RecenciliationFileConfig {
     private String fileHeaderInfo;
     private String fileTailInfo;
     private String fileBody;
+//    private String sqlSentenceCount;
 }
